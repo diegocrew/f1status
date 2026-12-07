@@ -103,4 +103,7 @@ function buildTeams(data) {
     item.appendChild(link);
     sources.appendChild(item);
   }
+
+  const scroller = document.getElementById('teamsScroll');
+  scroller.scrollLeft = scroller.scrollWidth;
 }

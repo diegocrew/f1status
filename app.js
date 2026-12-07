@@ -5,7 +5,6 @@ const HISTORY_YEARS = [
   1999, 1998, 1997, 1996, 1995, 1994, 1993, 1992, 1991, 1990,
   1989, 1988, 1987, 1986, 1985, 1984, 1983, 1982, 1981, 1980,
 ];
-const SEASON_YEARS = [CURRENT_YEAR, ...HISTORY_YEARS];
 
 const TEAM_COLORS = {
   mercedes:     '#00D2BE',
@@ -394,7 +393,7 @@ let activeView = 'season';
 let loadRequest = 0;
 const historyToggle = document.getElementById('historyToggle');
 const historyMenu = document.getElementById('historyMenu');
-const seasonLabel = document.getElementById('seasonLabel');
+const currentSeasonToggle = document.getElementById('currentSeasonToggle');
 const teamsToggle = document.getElementById('teamsToggle');
 
 function selectView(view) {
@@ -402,7 +401,9 @@ function selectView(view) {
   document.getElementById('seasonPanel').hidden = view === 'teams';
   document.getElementById('teamsPanel').hidden = view !== 'teams';
   teamsToggle.setAttribute('aria-pressed', String(view === 'teams'));
-  seasonLabel.textContent = view === 'teams' ? 'Team history' : `${selectedYear} Season`;
+  currentSeasonToggle.setAttribute('aria-pressed', String(
+    view === 'season' && selectedYear === CURRENT_YEAR
+  ));
   historyMenu.hidden = true;
   historyToggle.setAttribute('aria-expanded', 'false');
   init();
@@ -412,7 +413,12 @@ teamsToggle.addEventListener('click', () => {
   selectView(activeView === 'teams' ? 'season' : 'teams');
 });
 
-SEASON_YEARS.forEach(year => {
+currentSeasonToggle.addEventListener('click', () => {
+  selectedYear = CURRENT_YEAR;
+  selectView('season');
+});
+
+HISTORY_YEARS.forEach(year => {
   const option = document.createElement('button');
   option.type = 'button';
   option.className = 'history-option';
@@ -450,5 +456,4 @@ document.addEventListener('keydown', event => {
   }
 });
 
-seasonLabel.textContent = `${selectedYear} Season`;
 init();

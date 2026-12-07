@@ -367,7 +367,7 @@ tbody tr.zero-row .nc { color: #AAAAAA !important; font-weight: 400; }
 <div class="toolbar">
   <span class="toolbar-logo">F1</span>
   <span class="toolbar-title">Points Tracker</span>
-  <span class="toolbar-season" id="seasonLabel"></span>
+  <button id="currentSeasonToggle" type="button" class="toolbar-season" aria-pressed="true" aria-controls="seasonPanel">2027 Season</button>
   <div class="history-picker">
     <button id="historyToggle" type="button" aria-haspopup="menu" aria-expanded="false">History seasons ▾</button>
     <div class="history-menu" id="historyMenu" role="menu" hidden></div>
@@ -405,7 +405,7 @@ tbody tr.zero-row .nc { color: #AAAAAA !important; font-weight: 400; }
     <span class="team-badge team-engine">Engine change</span>
     <span class="team-badge team-ended">Final season</span>
   </div>
-  <div class="teams-scroll" tabindex="0" role="region" aria-label="Team names and engines by season">
+  <div class="teams-scroll" id="teamsScroll" tabindex="0" role="region" aria-label="Team names and engines by season">
     <table class="teams-table" id="teamsTbl" aria-label="Formula 1 team history"></table>
   </div>
   <div class="teams-notes">
