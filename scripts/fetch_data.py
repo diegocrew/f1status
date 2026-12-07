@@ -12,8 +12,8 @@ partial Jolpica snapshot dropped 9 round-5 drivers entirely).
 
 Usage:
     python scripts/fetch_data.py                 # current year
-    python scripts/fetch_data.py 2026            # specific year(s)
-    python scripts/fetch_data.py 2026 --no-check # skip the Jolpica cross-check
+    python scripts/fetch_data.py 2027            # specific year(s)
+    python scripts/fetch_data.py 2027 --no-check # skip the Jolpica cross-check
 """
 
 import json

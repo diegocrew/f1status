@@ -11,8 +11,8 @@ A real-time Formula 1 season tracker that displays driver and constructor champi
 - **Season Projection**: Average of last 3 races projected across remaining races
 - **DNF/DNS Tracking**: Clearly marked retirements and non-starts
 - **Constructor Sidebar**: Constructor championship standings with theoretical maximum points
-- **Season history**: Browse 2025–1980 results from the History seasons menu; historical seasons show final points without max, projection, or form
-- **Team history**: The Teams button opens a 1980–2026 timeline of names, engine suppliers, new entries, returns, and final seasons, with notes explaining acquisitions and separate teams sharing a brand
+- **Season history**: Browse 2026–1980 results from the History seasons menu; historical seasons show final points without max, projection, or form
+- **Team history**: The Teams button opens a 1980–2027 timeline of names, engine suppliers, new entries, returns, and final seasons, with notes explaining acquisitions and separate teams sharing a brand
 - **Responsive Design**: Clean, modern UI with sticky headers and horizontal scrolling
 
 ## Data Source
@@ -51,7 +51,9 @@ The fetcher also:
 - Marks cancelled races — a past Grand Prix with no race classification (e.g. the 2026 Bahrain
   and Saudi Arabian GPs) is flagged `cancelled` and shown as a `cnc` column
 
-Run `python scripts/fetch_data.py 2026` to regenerate the current season, or specify past years
+The 2027 data file starts with the published calendar, sprint rounds, and confirmed driver line-ups;
+run `python scripts/fetch_data.py 2027` to refresh it from OpenF1 once the season has race data.
+Run `python scripts/fetch_data.py 2026` to regenerate the 2026 archive, or specify past years
 such as `python scripts/fetch_data.py 2025 2024 2023 2022 2021 2020` to generate dedicated
 data files. Seasons 1980–2023 use Jolpica for complete historical results.
 Add `--no-check` to skip the Jolpica cross-check.
@@ -71,7 +73,8 @@ entries are included, such as Life in 1990 and MasterCard Lola in 1997, even whe
 neither qualified for a race. Original Renault, Lotus, Alfa Romeo, and Haas-Lola
 operations are separate from later teams reusing their names. Unrelated teams are not joined merely
 because they shared the Lotus name, bought old assets, or occupied the same row
-in a source table. Update the coverage range and periods together when adding a year.
+in a source table. Update the coverage range and periods together when adding a year. The 2027 names and engines are
+the current published entry-list assumptions and can be revised if teams announce changes.
 
 ## Project Structure
 
@@ -90,7 +93,8 @@ f1status/
 │   ├── 2023.json        # Historical season data
 │   ├── 2024.json        # Historical season data
 │   ├── 2025.json        # Historical season data
-│   └── 2026.json        # Current season data (auto-generated)
+│   ├── 2026.json        # Historical season data
+│   └── 2027.json        # Upcoming/current season calendar and entry list
 ├── scripts/
 │   └── fetch_data.py    # Fetches from OpenF1 (primary) + cross-checks vs Jolpica
 ├── .github/            # GitHub Pages deployment config

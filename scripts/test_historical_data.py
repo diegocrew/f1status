@@ -207,7 +207,7 @@ class HistoricalArchiveTests(unittest.TestCase):
 
     def test_team_timeline_coverage_and_breaks(self):
         data = json.loads((ROOT / "data" / "teams.json").read_text(encoding="utf-8"))
-        self.assertEqual((data["from"], data["to"]), (1980, 2026))
+        self.assertEqual((data["from"], data["to"]), (1980, 2027))
         ids = [t["id"] for t in data["teams"]]
         self.assertEqual(len(ids), len(set(ids)))
         for team in data["teams"]:
@@ -229,8 +229,28 @@ class HistoricalArchiveTests(unittest.TestCase):
             self.assertFalse(any(p[0] <= year <= p[1] for p in teams[team_id]["names"]))
         for team_id in ("life", "lola_1997", "original_lotus", "renault_original", "haas_lola"):
             self.assertIn(team_id, teams)
-        active = [t for t in data["teams"] if any(p[0] <= 2026 <= p[1] for p in t["names"])]
-        self.assertEqual(len(active), 11)
+        for year in (2026, 2027):
+            active = [t for t in data["teams"] if any(p[0] <= year <= p[1] for p in t["names"])]
+            self.assertEqual(len(active), 11)
+
+    def test_2027_preseason_calendar_and_grid(self):
+        data = self.load(2027)
+        self.assertEqual(len(data["races"]), 24)
+        self.assertEqual([race["round"] for race in data["races"]], list(range(1, 25)))
+        self.assertEqual(len({race["date"] for race in data["races"]}), 24)
+        self.assertEqual(data["sprint_rounds"], [1, 3, 4, 7, 8, 10, 14, 21, 23, 24])
+        self.assertEqual(data["completed_rounds"], [])
+        self.assertTrue(all(not race["completed"] and not race["cancelled"]
+                            for race in data["races"]))
+        self.assertEqual(data["races"][0]["date"], "2027-03-14")
+        self.assertEqual(data["races"][-1]["date"], "2027-12-12")
+        self.assertEqual(len(data["drivers"]), 22)
+        self.assertEqual(len({driver["id"] for driver in data["drivers"]}), 22)
+        self.assertEqual(len(data["constructors"]), 11)
+        for constructor in data["constructors"]:
+            self.assertEqual(sum(driver["constructor_id"] == constructor["id"]
+                                 for driver in data["drivers"]), 2)
+        self.assertTrue(all(driver["total"] == 0 for driver in data["drivers"]))
 
 
 if __name__ == "__main__":
